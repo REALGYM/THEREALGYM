@@ -5721,21 +5721,29 @@
 body,
 #preloader {
     background-color: var(--bg-black) !important;
-    background-image: url('sfondo.png') !important;
-    background-size: contain !important;
-    background-position: center top !important;
-    background-repeat: no-repeat !important;
-    background-attachment: scroll !important;
     color: var(--text-light) !important;
+    min-height: 100dvh;
 }
 
-@media (max-width: 768px) {
-    body,
-    #preloader {
-        background-size: 100% auto !important;
-        background-position: center top !important;
-        background-attachment: scroll !important;
-    }
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--bg-black);
+    background-image: url('sfondo.png');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* Mantieni #preloader opaco sopra lo sfondo se serve */
+#preloader {
+    background-image: url('sfondo.png') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
 }
 
 /* Header principale */
