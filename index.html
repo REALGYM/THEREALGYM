@@ -5717,16 +5717,25 @@
     --text-muted: #a1a1aa;
 }
 
-/* Sfondo generale e preloader */
+/* Sfondo principale */
 body,
 #preloader {
     background-color: var(--bg-black) !important;
     background-image: url('sfondo.png') !important;
-    background-size: cover !important;
-    background-position: center center !important;
+    background-size: contain !important;
+    background-position: center top !important;
     background-repeat: no-repeat !important;
-    background-attachment: fixed !important;
+    background-attachment: scroll !important;
     color: var(--text-light) !important;
+}
+
+@media (max-width: 768px) {
+    body,
+    #preloader {
+        background-size: 100% auto !important;
+        background-position: center top !important;
+        background-attachment: scroll !important;
+    }
 }
 
 /* Header principale */
